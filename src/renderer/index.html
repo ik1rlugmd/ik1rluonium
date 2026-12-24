@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http: file:; font-src 'self' data: https:; connect-src 'self' https: http:;" />
+  <title>Ik1rluonium</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- titlebar -->
+    <div class="titlebar">
+      <div class="titlebar-left">
+        <div class="brand" title="Ik1rluonium">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" width="18" height="18">
+            <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/>
+            <ellipse cx="12" cy="12" rx="3.2" ry="8" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M4.5 12h15" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">ik1rluonium</span>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <button class="icon-btn new-tab-btn" id="btnNewTab" title="Новая вкладка (Ctrl+T)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="titlebar-right">
+        <button class="icon-btn" id="btnIncognito" title="Новое приватное окно/вкладка (Ctrl+Shift+N)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4c2.5 0 4 2 4 4 0 .7-.2 1.4-.5 2h3l-1 3H6.5l-1-3h3c-.3-.6-.5-1.3-.5-2 0-2 1.5-4 4-4Z"/><path d="M4 16h16" stroke-linecap="round"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg>
+        </button>
+        <div class="window-controls">
+          <button class="win-btn" id="btnMin" title="Свернуть">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M5 11h14v2H5z"/></svg>
+          </button>
+          <button class="win-btn" id="btnMax" title="Развернуть">
+            <svg viewBox="0 0 24 24" width="13" height="13"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 6h12v12H6z"/></svg>
+          </button>
+          <button class="win-btn win-close" id="btnClose" title="Закрыть">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- nav bar -->
+    <div class="navbar">
+      <div class="nav-left">
+        <button class="icon-btn" id="btnSidebar" title="Боковая панель">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <button class="icon-btn" id="btnBack" title="Назад">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="icon-btn" id="btnForward" title="Вперёд">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <button class="icon-btn" id="btnReload" title="Обновить">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+        </button>
+        <button class="icon-btn" id="btnHome" title="Домой">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7"/><path d="M9 21V9h6v12"/></svg>
+        </button>
+      </div>
+
+      <div class="address-wrap" id="addressWrap">
+        <div class="security-indicator" id="securityIndicator" title="Информация о сайте">
+          <svg id="securityIcon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </div>
+        <input id="addressInput" class="address-input" type="text" placeholder="поиск или адрес" spellcheck="false" />
+        <button class="icon-btn addr-btn site-perm-btn hidden" id="btnSitePermissions" title="Разрешения этого сайта">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></svg>
+        </button>
+        <button class="icon-btn addr-btn" id="btnBookmark" title="В закладки">
+          <svg id="bookmarkIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 17.3-5.4 2.8 1-6-4.4-4.3 6.1-.9L12 3.4l2.7 5.5 6.1.9-4.4 4.3 1 6z"/></svg>
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <button class="private-badge hidden" id="privateBadge" title="паника: закрыть все приватные вкладки и очистить данные">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4c2.5 0 4 2 4 4 0 .7-.2 1.4-.5 2h3l-1 3H6.5l-1-3h3c-.3-.6-.5-1.3-.5-2 0-2 1.5-4 4-4Z"/><path d="M4 16h16"/></svg>
+          <span>инкогнито+</span>
+          <span class="private-panic">×</span>
+        </button>
+        <button class="icon-btn" id="btnDownloads" title="Загрузки">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Настройки">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.5-2.6-2.4 1a7 7 0 0 0-1.7-1l-.3-2.6h-3l-.3 2.6c-.6.2-1.2.6-1.7 1l-2.4-1-1.5 2.6L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.5 2.6 2.4-1c.5.4 1.1.8 1.7 1l.3 2.6h3l.3-2.6c.6-.2 1.2-.6 1.7-1l2.4 1 1.5-2.6L18.9 13c.1-.3.1-.7.1-1Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- bookmarks bar -->
+    <div class="bookmarks-bar hidden" id="bookmarksBar">
+      <span class="bookmarks-label">закладки</span>
+      <div class="bookmarks-list" id="bookmarksList"></div>
+    </div>
+
+    <!-- body -->
+    <div class="body">
+      <!-- sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span>быстрый доступ</span>
+        </div>
+        <div class="sidebar-items" id="sidebarItems"></div>
+        <div class="sidebar-footer">
+          <button class="sidebar-add" id="btnAddSidebar" title="Добавить сайт в панель">+</button>
+        </div>
+      </aside>
+
+      <!-- content -->
+      <main class="content" id="content">
+        <div class="webviews" id="webviews"></div>
+
+        <!-- find bar -->
+        <div class="findbar hidden" id="findBar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="findInput" type="text" placeholder="найти на странице" />
+          <span class="find-count" id="findCount"></span>
+          <button class="icon-btn" id="btnFindPrev" title="предыдущее">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m18 15-6-6-6 6"/></svg>
+          </button>
+          <button class="icon-btn" id="btnFindNext" title="следующее">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button class="icon-btn" id="btnFindClose" title="закрыть">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <!-- new tab page -->
+        <div class="newtab" id="newtab">
+          <div class="newtab-inner">
+            <div class="newtab-hero">
+              <div class="newtab-logo">
+                <svg viewBox="0 0 24 24" fill="none" width="42" height="42">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.3"/>
+                  <ellipse cx="12" cy="12" rx="3.2" ry="8" stroke="currentColor" stroke-width="1.1"/>
+                  <path d="M4.5 12h15" stroke="currentColor" stroke-width="1.1"/>
+                  <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+                </svg>
+              </div>
+              <h1 class="newtab-title">ik1rluonium</h1>
+              <p class="newtab-sub">твой браузер. твои правила.</p>
+            </div>
+
+            <div class="newtab-search">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" class="newtab-search-icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="newtabSearchInput" type="text" placeholder="искать в интернете или ввести адрес..." />
+            </div>
+
+            <div class="newtab-section">
+              <div class="section-head">
+                <span>быстрые сайты</span>
+                <button class="ghost-btn" id="btnAddTile">+ добавить</button>
+              </div>
+              <div class="tiles" id="tiles"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- downloads panel -->
+        <div class="panel hidden" id="downloadsPanel">
+          <div class="panel-header">
+            <span>загрузки</span>
+            <button class="icon-btn" id="btnCloseDownloads" title="Закрыть">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="panel-body" id="downloadsList">
+            <div class="empty-note">загрузок пока нет</div>
+          </div>
+        </div>
+
+        <!-- history panel -->
+        <div class="panel panel-left hidden" id="historyPanel">
+          <div class="panel-header">
+            <span>история</span>
+            <button class="icon-btn" id="btnCloseHistory" title="Закрыть">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="panel-body" id="historyList"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- settings modal -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="modal-title-main">настройки</span>
+          <span class="modal-title-sub">ik1rluonium v<span id="appVersion">1.0.0</span></span>
+        </div>
+        <button class="icon-btn" id="btnCloseSettings" title="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-nav">
+          <button class="settings-nav-item active" data-section="appearance">внешний вид</button>
+          <button class="settings-nav-item" data-section="fonts">шрифт</button>
+          <button class="settings-nav-item" data-section="newtab">новая вкладка</button>
+          <button class="settings-nav-item" data-section="extensions">расширения</button>
+          <button class="settings-nav-item" data-section="privacy">приватность</button>
+          <button class="settings-nav-item" data-section="permissions">разрешения</button>
+          <button class="settings-nav-item" data-section="search">поиск</button>
+          <button class="settings-nav-item" data-section="data">данные</button>
+          <button class="settings-nav-item" data-section="about">о браузере</button>
+        </div>
+        <div class="settings-content">
+
+          <section class="settings-section active" id="section-appearance">
+            <h2>внешний вид</h2>
+            <p class="section-desc">настрой браузер под себя. все изменения сохраняются.</p>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>акцентный цвет</span>
+                <small>кнопки, активные элементы, подсветка</small>
+              </div>
+              <div class="setting-control color-control">
+                <input type="color" id="setAccent" value="#8b5cf6" />
+                <span class="color-value" id="setAccentVal">#8b5cf6</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>фон приложения</span>
+                <small>основной фон</small>
+              </div>
+              <div class="setting-control color-control">
+                <input type="color" id="setBg" value="#121216" />
+                <span class="color-value" id="setBgVal">#121216</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>фон панелей</span>
+                <small>панели, карточки, табы</small>
+              </div>
+              <div class="setting-control color-control">
+                <input type="color" id="setSurface" value="#23232e" />
+                <span class="color-value" id="setSurfaceVal">#23232e</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>цвет текста</span>
+                <small>основной текст интерфейса</small>
+              </div>
+              <div class="setting-control color-control">
+                <input type="color" id="setText" value="#e8e8ef" />
+                <span class="color-value" id="setTextVal">#e8e8ef</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>скругление</span>
+                <small>радиус углов элементов</small>
+              </div>
+              <div class="setting-control range-control">
+                <input type="range" id="setRadius" min="4" max="22" value="12" />
+                <span class="range-value" id="setRadiusVal">12px</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>масштаб интерфейса</span>
+                <small>размер элементов ui</small>
+              </div>
+              <div class="setting-control range-control">
+                <input type="range" id="setScale" min="85" max="125" value="100" />
+                <span class="range-value" id="setScaleVal">100%</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>плотность</span>
+                <small>отступы и высота элементов</small>
+              </div>
+              <div class="setting-control">
+                <select id="setDensity">
+                  <option value="compact">компактная</option>
+                  <option value="comfortable" selected>комфортная</option>
+                  <option value="spacious">просторная</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>фон новой вкладки</span>
+                <small>стиль стартовой страницы</small>
+              </div>
+              <div class="setting-control">
+                <select id="setNewtabBg">
+                  <option value="gradient">градиент</option>
+                  <option value="solid">сплошной</option>
+                  <option value="image">картинка</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setting-row" id="rowNewtabImage">
+              <div class="setting-label">
+                <span>картинка фона</span>
+                <small>для режима "картинка"</small>
+              </div>
+              <div class="setting-control">
+                <button class="btn secondary" id="btnPickNewtabImage">выбрать</button>
+              </div>
+            </div>
+
+            <div class="setting-row setting-row-top">
+              <div class="setting-label">
+                <span>свой css (для смелых)</span>
+                <small>кастомные стили интерфейса браузера</small>
+              </div>
+              <div class="setting-control full">
+                <textarea id="setCustomCss" rows="4" placeholder="например: .brand-name { letter-spacing: 2px; }"></textarea>
+              </div>
+            </div>
+
+            <div class="setting-actions">
+              <button class="btn secondary" id="btnResetTheme">сбросить тему</button>
+            </div>
+          </section>
+
+          <section class="settings-section" id="section-fonts">
+            <h2>шрифт</h2>
+            <p class="section-desc">выбери шрифт интерфейса или загрузи свой .ttf/.otf.</p>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>шрифт интерфейса</span>
+                <small>применяется к меню, вкладкам, настройкам</small>
+              </div>
+              <div class="setting-control">
+                <select id="setFontFamily">
+                  <option value="Inter">Inter (встроенный)</option>
+                  <option value="Segoe UI">Segoe UI (системный)</option>
+                  <option value="Arial">Arial (системный)</option>
+                  <option value="Georgia">Georgia (системный)</option>
+                  <option value="Consolas">Consolas (моно)</option>
+                  <option value="Trebuchet MS">Trebuchet MS</option>
+                  <option value="Verdana">Verdana</option>
+                  <option value="__custom__">— свой шрифт —</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>импорт шрифта</span>
+                <small>поддерживаются .ttf, .otf, .woff, .woff2</small>
+              </div>
+              <div class="setting-control">
+                <button class="btn secondary" id="btnImportFont">загрузить файл</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>текущий свой шрифт</span>
+                <small id="customFontName">не загружен</small>
+              </div>
+              <div class="setting-control">
+                <span class="muted-note" id="customFontStatus">—</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>размер шрифта</span>
+                <small>базовый размер ui</small>
+              </div>
+              <div class="setting-control range-control">
+                <input type="range" id="setFontSize" min="12" max="18" value="14" />
+                <span class="range-value" id="setFontSizeVal">14px</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>применять к страницам</span>
+                <small>пытаться подменять шрифт на сайтах (может ломать иконки)</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch">
+                  <input type="checkbox" id="setFontApplyPages" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="font-preview" id="fontPreview">
+              <div class="font-preview-label">предпросмотр</div>
+              <div class="font-preview-text" id="fontPreviewText">ik1rluonium — твой браузер. 0123456789 ABC abc АБВ абв 😄</div>
+            </div>
+          </section>
+
+          <section class="settings-section" id="section-newtab">
+            <h2>новая вкладка и сайты</h2>
+            <p class="section-desc">управляй плитками быстрого доступа. их можно удалять и добавлять свои.</p>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>показывать боковую панель</span>
+                <small>быстрый доступ к мессенджерам слева</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch">
+                  <input type="checkbox" id="setShowSidebar" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>панель закладок</span>
+                <small>показывать под адресной строкой (ctrl+shift+b)</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch">
+                  <input type="checkbox" id="setShowBookmarksBar" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="tiles-editor">
+              <div class="tiles-editor-head">
+                <span>твои плитки</span>
+                <button class="btn secondary small" id="btnAddTileSettings">+ добавить сайт</button>
+              </div>
+              <div class="tiles-editor-list" id="tilesEditorList"></div>
+            </div>
+
+            <div class="setting-actions">
+              <button class="btn secondary" id="btnResetTiles">вернуть дефолтные сайты</button>
+            </div>
+          </section>
+
+          <section class="settings-section" id="section-extensions">
+            <h2>расширения</h2>
+            <p class="section-desc">локальные расширения с контент-скриптами. поддерживаются папки с manifest.json. это не chrome web store — ставь только то, что сам скачал или написал.</p>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>установить расширение</span>
+                <small>выбери папку с manifest.json или сам файл</small>
+              </div>
+              <div class="setting-control">
+                <button class="btn primary" id="btnInstallExtension">установить</button>
+              </div>
+            </div>
+
+            <div class="extensions-list" id="extensionsList"></div>
+
+            <div class="extension-note">
+              api расширения: <code>ik1rluoniumExt.storage.get/set/remove</code>, <code>openTab(url)</code>, <code>notify(text)</code>. скрипты впрыскиваются на страницы по <code>matches</code> из manifest.json.
+            </div>
+
+            <div class="setting-actions">
+              <button class="btn secondary" id="btnOpenExtensionsFolder">открыть папку расширений</button>
+            </div>
+          </section>
+
+          <section class="settings-section" id="section-privacy">
+            <h2>приватность и инкогнито+</h2>
+            <p class="section-desc">настройки применяются к обычному режиму. в инкогнито+ защита включена по максимуму автоматически.</p>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>блокировать рекламу и трекеры</span>
+                <small>встроенный блоклист (базовый, но рабочий)</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch"><input type="checkbox" id="setAdblock" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>блокировать сторонние cookies</span>
+                <small>уменьшает слежку между сайтами</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch"><input type="checkbox" id="setThirdPartyCookies" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>https-only режим</span>
+                <small>автоматически переключать http на https</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch"><input type="checkbox" id="setHttpsOnly" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>dns-over-https (doh)</span>
+                <small>шифрует dns-запросы</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch"><input type="checkbox" id="setDoh" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>doh провайдер</span>
+                <small>url безопасного dns</small>
+              </div>
+              <div class="setting-control">
+                <select id="setDohProvider">
+                  <option value="https://cloudflare-dns.com/dns-query">Cloudflare</option>
+                  <option value="https://dns.google/dns-query">Google</option>
+                  <option value="https://dns.quad9.net/dns-query">Quad9</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>блокировать webrtc утечки</span>
+                <small>скрывает локальный ip (применяется при запуске браузера)</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch"><input type="checkbox" id="setWebrtcBlock" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>отправлять dnt (do not track)</span>
+                <small>просить сайты не отслеживать</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch"><input type="checkbox" id="setDnt" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>очищать данные при выходе</span>
+                <small>кэш и данные сессии обычного режима</small>
+              </div>
+              <div class="setting-control">
+                <label class="switch"><input type="checkbox" id="setClearOnExit" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="privacy-note">
+              <strong>про инкогнито+ честно:</strong> это усиленный приватный режим (отдельная сессия, блокировка трекеров, https-only, doh, webrtc-блок, очистка при закрытии). но он не делает тебя невидимым для провайдера/сайтов на 100%. для максимальной анонимности нужен tor/vpn на уровне системы.
+            </div>
+          </section>
+
+          <section class="settings-section" id="section-permissions">
+            <h2>разрешения сайтов</h2>
+            <p class="section-desc">камера, микрофон, уведомления, геолокация и другие доступы. решения сохраняются отдельно для каждого сайта.</p>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>разрешения в инкогнито+</span>
+                <small>приватные вкладки ничего не сохраняют на диск</small>
+              </div>
+              <div class="setting-control">
+                <select id="setPrivatePermissions">
+                  <option value="ask">спрашивать (временно)</option>
+                  <option value="deny">запрещать всё</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="permission-toolbar">
+              <input type="text" id="permissionSearch" placeholder="найти сайт..." spellcheck="false" />
+              <button class="btn secondary small" id="btnAddPermissionSite">+ добавить сайт</button>
+              <button class="btn danger small" id="btnClearPermissions">сбросить всё</button>
+            </div>
+
+            <div class="permissions-list" id="permissionsList"></div>
+          </section>
+
+          <section class="settings-section" id="section-search">
+            <h2>поиск</h2>
+            <p class="section-desc">какой поисковик использовать в адресной строке.</p>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>поисковая система</span>
+                <small>используется когда ввод не похож на url</small>
+              </div>
+              <div class="setting-control">
+                <select id="setSearchEngine">
+                  <option value="https://www.google.com/search?q=%s">Google</option>
+                  <option value="https://ya.ru/search/?text=%s">Яндекс</option>
+                  <option value="https://duckduckgo.com/?q=%s">DuckDuckGo</option>
+                  <option value="https://www.bing.com/search?q=%s">Bing</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" id="section-data">
+            <h2>данные</h2>
+            <p class="section-desc">управление данными браузера.</p>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>очистить данные просмотра</span>
+                <small>кэш, cookies, localstorage обычного режима</small>
+              </div>
+              <div class="setting-control">
+                <button class="btn danger" id="btnClearData">очистить</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>экспорт настроек</span>
+                <small>сохранить тему, плитки и настройки в json</small>
+              </div>
+              <div class="setting-control">
+                <button class="btn secondary" id="btnExportSettings">экспорт</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>импорт настроек</span>
+                <small>загрузить настройки из json</small>
+              </div>
+              <div class="setting-control">
+                <button class="btn secondary" id="btnImportSettings">импорт</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" id="section-about">
+            <h2>о браузере</h2>
+            <p class="section-desc">ik1rluonium — личный браузер ik1rlu.</p>
+            <div class="about-card">
+              <div class="about-logo">
+                <svg viewBox="0 0 24 24" fill="none" width="48" height="48">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.3"/>
+                  <ellipse cx="12" cy="12" rx="3.2" ry="8" stroke="currentColor" stroke-width="1.1"/>
+                  <path d="M4.5 12h15" stroke="currentColor" stroke-width="1.1"/>
+                  <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="about-name">ik1rluonium</div>
+              <div class="about-ver">версия <span id="aboutVersion">1.0.0</span></div>
+              <div class="about-text">сделано для ik1rlu. тёмный, быстрый, настраиваемый. с приватным режимом инкогнито+.</div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- small prompt modal -->
+  <div class="modal-overlay hidden" id="promptModal">
+    <div class="modal modal-small">
+      <div class="modal-header">
+        <div class="modal-title"><span class="modal-title-main" id="promptTitle">добавить сайт</span></div>
+        <button class="icon-btn" id="btnClosePrompt" title="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body prompt-body">
+        <label class="field">
+          <span>название</span>
+          <input type="text" id="promptName" placeholder="например, youtube" />
+        </label>
+        <label class="field">
+          <span>адрес (url)</span>
+          <input type="text" id="promptUrl" placeholder="https://..." />
+        </label>
+        <div class="prompt-actions">
+          <button class="btn secondary" id="btnPromptCancel">отмена</button>
+          <button class="btn primary" id="btnPromptOk">сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- permission request modal -->
+  <div class="modal-overlay hidden" id="permissionModal">
+    <div class="modal modal-permission">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="modal-title-main" id="permissionTitle">запрос доступа</span>
+          <span class="modal-title-sub" id="permissionOrigin"></span>
+        </div>
+        <button class="icon-btn" id="btnClosePermission" title="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body permission-modal-body">
+        <div class="permission-hero" id="permissionHero">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/></svg>
+        </div>
+        <div class="permission-request-text" id="permissionText"></div>
+        <ul class="permission-request-items" id="permissionItems"></ul>
+        <div class="permission-private-note hidden" id="permissionPrivateNote">
+          инкогнито+: доступ действует только для этой приватной вкладки и не сохраняется
+        </div>
+        <div class="permission-modal-actions">
+          <button class="btn secondary" id="btnPermDenyAlways">всегда запрещать</button>
+          <button class="btn secondary" id="btnPermDeny">запретить</button>
+          <button class="btn primary" id="btnPermAllowOnce">разрешить</button>
+          <button class="btn primary" id="btnPermAllowAlways">всегда разрешать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- display capture source picker -->
+  <div class="modal-overlay hidden" id="displayModal">
+    <div class="modal modal-small">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="modal-title-main">выбрать источник экрана</span>
+          <span class="modal-title-sub" id="displayOrigin"></span>
+        </div>
+        <button class="icon-btn" id="btnCloseDisplay" title="Отмена">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body prompt-body">
+        <div class="display-sources" id="displaySources"></div>
+        <div class="prompt-actions">
+          <button class="btn secondary" id="btnDisplayCancel">отмена</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- quick tab switcher -->
+  <div class="modal-overlay modal-overlay-top hidden" id="tabSwitcherModal">
+    <div class="modal modal-switcher">
+      <div class="switcher-input-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="tabSwitcherInput" type="text" placeholder="перейти к вкладке..." spellcheck="false" />
+        <span class="switcher-hint">esc</span>
+      </div>
+      <div class="switcher-list" id="tabSwitcherList"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

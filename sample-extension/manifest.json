@@ -1,0 +1,15 @@
+{
+  "manifest_version": 1,
+  "name": "ik1rluonium demo",
+  "version": "1.0.0",
+  "description": "демо расширения: плавающий бейдж, счётчик посещений и уведомления. можно удалить в настройках.",
+  "author": "ik1rlu",
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
