@@ -1531,6 +1531,10 @@ function bindEvents() {
     toast('настройки импортированы');
   });
 
+  // about links
+  $('#btnAboutRepo').addEventListener('click', () => api.openExternal('https://github.com/ik1rlugmd/ik1rluonium'));
+  $('#btnAboutIssues').addEventListener('click', () => api.openExternal('https://github.com/ik1rlugmd/ik1rluonium/issues'));
+
   // keyboard — максимально близко к google chrome
   document.addEventListener('keydown', (e) => {
     const mod = e.ctrlKey || e.metaKey;

@@ -646,6 +646,8 @@ input[type="range"] { width: 150px; accent-color: var(--accent); cursor: pointer
 .about-name { font-size: 20px; font-weight: 700; }
 .about-ver { color: var(--muted); font-size: 11px; margin-top: 3px; }
 .about-text { color: var(--muted); font-size: 12px; margin-top: 16px; line-height: 1.6; }
+.about-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.about-url { margin-top: 10px; font-size: 11px; color: var(--muted); opacity: .8; user-select: text; }
 
 .prompt-body { flex-direction: column; padding: 18px; gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
